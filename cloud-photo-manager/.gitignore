@@ -50,3 +50,8 @@ frontend/.pnpm-store/
 # OS
 .DS_Store
 Thumbs.db
+
+# Lambda packages
+lambda/*/package/
+lambda/*/lambda_package.zip
+lambda/*/*.zip
