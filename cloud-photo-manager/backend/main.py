@@ -23,9 +23,11 @@ app.add_middleware(
 )
 
 # Client S3 (LocalStack)
+LOCALSTACK_URL = os.getenv("LOCALSTACK_URL", "http://localhost:4566")
+
 s3_client = boto3.client(
     's3',
-    endpoint_url='http://localhost:4566',
+    endpoint_url=LOCALSTACK_URL,
     aws_access_key_id='test',
     aws_secret_access_key='test',
     region_name='us-east-1'
