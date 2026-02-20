@@ -1,7 +1,7 @@
-from fastapi import FastAPI, UploadFile, File, Depends, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy.orm import Session
-import boto3
+from fastapi import FastAPI, UploadFile, File, Depends, HTTPException # type: ignore
+from fastapi.middleware.cors import CORSMiddleware # pyright: ignore[reportMissingImports]
+from sqlalchemy.orm import Session # type: ignore
+import boto3 # type: ignore
 from datetime import datetime
 import os
 
