@@ -102,8 +102,10 @@ def get_images(db: Session = Depends(get_db)):
             url = s3_client.generate_presigned_url(
                 'get_object',
                 Params={'Bucket': BUCKET_NAME, 'Key': img.s3_key},
-                ExpiresIn=3600  # URL valide 1h
+                ExpiresIn=86400  # URL valide 24h
             )
+            url = url.replace("http://localstack:4566", "http://localhost:4566")
+
             images_with_urls.append({
                 "id": img.id,
                 "filename": img.filename,
